@@ -208,7 +208,7 @@ function useStandings(leagueId) {
     if (!leagueId) return undefined;
     let alive = true;
     setState((s) => ({ ...s, loading: true }));
-    const load = () => fetch(`/api/standings/${leagueId}`)
+    const load = () => fetch(`https://golazo-4tbq.onrender.com/api/standings/${leagueId}`)
       .then((r) => r.json())
       .then((d) => alive && setState({ rows: d.standings || [], live: Boolean(d.live), loading: false }))
       .catch(() => alive && setState({ rows: [], live: false, loading: false }));
@@ -274,7 +274,7 @@ function Detail({ match, onClose }) {
   const [error, setError] = useState('');
   useEffect(() => {
     let alive = true;
-    const load = () => fetch(`/api/matches/${encodeURIComponent(match.id)}`)
+    const load = () => fetch(`https://golazo-4tbq.onrender.com/api/matches/${encodeURIComponent(match.id)}`)
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then((d) => alive && setDetail(d))
       .catch(() => alive && setError('Ma 9dernach njibou detail dyal l match.'));
@@ -344,7 +344,7 @@ export default function App() {
     let alive = true;
     const load = (first) => {
       if (first) setLoading(true);
-      fetch(`/api/matches?date=${date}`)
+      fetch(`https://golazo-4tbq.onrender.com/api/matches?date=${date}`)
         .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then((d) => { if (alive) { setData(d); setError(''); setLoading(false); } })
         .catch(() => { if (alive) { setError('Backend ma jawbatch — t2akked belli START.bat khdam.'); setLoading(false); } });
