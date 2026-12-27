@@ -1,0 +1,1 @@
+{"description":"Football matches backend: ESPN + LiveScore public JSON, 50s cache, stale fallback. No dependencies.","engines":{"node":">=18"},"name":"kora-backend","private":true,"scripts":{"start":"node server.js"},"type":"module","version":"1.0.0"}
